@@ -1,0 +1,244 @@
+# RAVAN PC configuration. Edit values here; nothing in the code needs to change.
+# Relative paths are relative to the RAVAN_PC folder. Any key can also be overridden on the command line:
+#     python main.py --set KP_X=2.0 --set SERIAL_PORT=COM5
+# Angles are degrees, speeds deg/s, accelerations deg/s^2, pixel values refer to the CAMERA frame.
+#
+# ***** Values marked CALIBRATE / ASSUMPTION have not been validated on your hardware. *****
+
+# ------------------------------------------------------------------ model / inference
+MODEL_PATH = "models/ravan_custom/ravan_model.pt"      # MODEL A: the original custom RAVAN model (see models/ravan_custom/MODEL_PROVENANCE.md)
+DETECTOR = "A"                            # live pipeline: "A" = MODEL_PATH (YOLO) | "B" = MODEL_B_PATH (RAVAN RF-DETR; run with .venv_train). `main.py --model b` overrides
+MODEL_B_PATH = "models/model_b/ravan_model_b.pth"
+MODEL_B_CONF_FLOOR = 0.8                    # user decision 2026-10-03: ONLY detections >= 0.80 are tracked (nothing below can start or keep a lock)
+MODEL_B_CONFIDENCE_THRESHOLD = 0.8          # user decision 2026-10-03: ONLY detections >= 0.80 are tracked (nothing below can start or keep a lock)
+MODEL_B_RETAIN_CONFIDENCE_THRESHOLD = 0.8   # user decision 2026-10-03: ONLY detections >= 0.80 are tracked (nothing below can start or keep a lock)
+FAST_MODEL_PATH = "models/fast_detector/yolo11n_coco.pt"   # MODEL B (detection-only test): a separate fast detector. GENERIC COCO until a RAVAN-trained one exists
+VRAM_HEADROOM_MB = 1024                   # both models are preloaded; if that would leave less than this free on the GPU, Model B loads in the background instead
+DEVICE = "cuda"                           # CUDA only. CPU is refused unless ALLOW_CPU = true
+ALLOW_CPU = false
+HALF = true                               # FP16 inference
+CUDA_GRAPH = true                         # capture the network as a CUDA graph (falls back to eager if capture fails)
+CHANNELS_LAST = true
+CUDNN_BENCHMARK = true
+WARMUP_ITERATIONS = 30
+INFERENCE_WIDTH = 640                     # multiples of 32. Camera frames are letterboxed into WIDTH x HEIGHT
+INFERENCE_HEIGHT = 384
+CONFIDENCE_THRESHOLD = 0.8                  # user decision 2026-10-03: ONLY detections >= 0.80 are tracked (nothing below can start or keep a lock)
+RETAIN_CONFIDENCE_THRESHOLD = 0.8           # user decision 2026-10-03: ONLY detections >= 0.80 are tracked (nothing below can start or keep a lock)
+NMS_CONFIDENCE_FLOOR = 0.8                  # user decision 2026-10-03: ONLY detections >= 0.80 are tracked (nothing below can start or keep a lock)
+IOU_THRESHOLD = 0.7                       # NMS IoU (Ultralytics default; was implicit in the old code)
+MAX_DETECTIONS = 30
+TARGET_CLASS_NAME = "Foe"                 # only this class may command the servos
+FRIENDLY_CLASS_NAMES = ["Friendly", "Friend"]
+
+# ------------------------------------------------------------------ camera
+SOURCE = "camera"                         # "camera", or a video file / image folder / image path for replay
+CAMERA_AUTO = "external"                  # what CAMERA_INDEX=-1 picks: "external" = the single USB webcam (main camera since 2026-10-03) | "integrated"
+CAMERA_INDEX = -1                         # -1 = auto: the INTEGRATED webcam (found by name + USB VID/PID + Windows removal policy; refuses to guess).
+                                          # A number >= 0 forces that OpenCV index (use `python main.py --list-cameras` / detection_test.py --list-cameras to see them).
+CAMERA_BACKEND = "dshow"                  # dshow | msmf | any   (USB LifeCam: MSMF opens but delivers NO frames, DirectShow 25-30 FPS; integrated webcam: MSMF 30.1, DirectShow 20-25)
+CAMERA_FOURCC = "MJPG"                    # MJPG gives 30 FPS at 720p on most webcams; YUY2 often only 5-10 FPS
+CAMERA_WIDTH = 1280
+CAMERA_HEIGHT = 720
+CAMERA_FPS = 30
+CAMERA_BUFFER_SIZE = 1
+CAMERA_HFOV_DEG = 65.0                    # ASSUMPTION: horizontal field of view of the lens. Only scales the loop gain.
+CAMERA_STALL_TIMEOUT_S = 2.0
+CAMERA_RECONNECT = true
+CAMERA_EXPOSURE = -6.0                    # fixed exposure (DirectShow log2 s, -6 = 1/64 s); 0 = driver AUTO. LifeCam: auto = 15-17 FPS indoors, -6 = steady 30 FPS
+
+# ------------------------------------------------------------------ serial / Arduino
+SERIAL_PORT = "auto"                      # "auto" = the single Arduino-like port; or e.g. "COM5"
+BAUD_RATE = 115200
+SERIAL_HANDSHAKE_TIMEOUT_S = 6.0
+SERIAL_RECONNECT = true
+SERIAL_RECONNECT_INTERVAL_S = 2.0
+MIN_COMMAND_INTERVAL_S = 0.02             # at most 50 packets/s
+KEEPALIVE_INTERVAL_S = 0.2
+TELEMETRY_TIMEOUT_S = 1.5
+
+# ------------------------------------------------------------------ servos  (limits must stay inside the firmware limits)
+# X  = left/right      = Arduino pin D6  (original `myServoc`,  legacy command 1; was pin 10). Direction/centre NOT yet verified on the new pan mount
+# Y1 = vertical #1     = Arduino pin 10  (original `myServos1`, legacy command 2; was pin 9, whose signal path failed on this Uno) - LEFT stand from the front
+# Y2 = vertical #2     = Arduino pin 11  (original `myServos2`, legacy command 3) - RIGHT stand from the front
+# Bench-verified 2026-10-03: Y2 = 180 - Y1 tilts both the same way; Y1 > 90 = down/forward, Y1 < 90 = up.
+SERVO_X_ENABLED = true                    # false = tilt-only: X is held at SERVO_X_CENTER (`main.py --tilt-only` sets false for one run)
+SERVO_X_MIN = 10.0                        # CALIBRATE to your mechanism (original code allowed 0..180)
+SERVO_X_MAX = 170.0
+SERVO_X_CENTER = 90.0                     # servo mid-travel (firmware neutral); the old 100 was the original Pi rig's start pose
+SERVO_X_DIRECTION = -1                    # original behaviour: angle DEcreases when the target is right of centre
+SERVO_Y1_MIN = 25.0
+SERVO_Y1_MAX = 155.0
+SERVO_Y1_CENTER = 90.0                    # level: horns mounted at 90 on the bench (original start pose was 80/100)
+SERVO_Y_DIRECTION = 1                     # original behaviour: angle INcreases when the target is below centre
+SERVO_Y2_MIN = 25.0
+SERVO_Y2_MAX = 155.0
+SERVO_Y2_CENTER = 90.0
+SERVO_Y2_INVERT = true                    # original: angley2 = 180 - angley  => mirrored about 90 deg
+SERVO_Y2_OFFSET_DEG = 0.0                 # mechanical trim added to Y2
+
+# ------------------------------------------------------------------ control law  (CALIBRATE on hardware; start low)
+KP_X = 3.0                                # 1/s (prototype robust search: 3.0 = fastest with margin)
+KP_Y = 3.0
+DEADBAND_X = 10.0                         # px, soft deadband (old code: 35 px hard threshold)
+DEADBAND_Y = 10.0                         # rig: 1.5 px residual error and a perfectly still tilt (25 px left a ~8 px offset)
+MAX_SERVO_SPEED = 200.0                   # deg/s. MEASURED servo top speed carrying the camera: ~210 tilting down, ~280 up (tilt_speed_test.py); firmware cap 240
+MAX_SERVO_ACCELERATION = 6000.0           # deg/s^2 (realistic sim: fewer losses than 3000)
+FEEDFORWARD_GAIN = 0.5                    # 0..1: how much of the target's own velocity is fed forward (0.8 + the old delay caused a 0.9 Hz limit cycle)
+FEEDFORWARD_GAIN_FAST = 1.0               # ... for a FAST target: ff ramps from FEEDFORWARD_GAIN to this between FAST_SPEED_LO and FAST_SPEED_HI (deg/s)
+FAST_SPEED_LO_DEG_S = 15.0
+FAST_SPEED_HI_DEG_S = 45.0                # live-proven ramp (10-30 made the first live run jerkier)
+KP_BOOST = 0.0                            # 1/s extra gain on the error beyond BOOST_ERROR_DEG (catch-up when the target nears the frame edge)
+BOOST_ERROR_DEG = 6.0
+SERVO_DELAY_S = 0.2                       # MEASURED (tilt_step_test.py + recorded run): command -> motion visible in a delivered frame 0.18-0.25 s (USB LifeCam latency dominates)
+PREDICTION_LEAD_S = 0.0                   # extra look-ahead on top of (frame age + SERVO_DELAY_S)
+KALMAN_ACCEL_NOISE = 150.0                # deg/s^2: expected target acceleration (higher = follows faster, noisier). 150: notices a sudden stop sooner -> no overshoot after a flick
+# PATH PREDICTION (this variant): Interacting Multiple Model filter (STILL + constant-velocity) with a damped forecast, chosen on 28k real
+# recorded frames (scripts/eval_predictors.py): error forecasting 0.23 s ahead 5.39 -> 4.81 deg RMS, fast moves 8.60 -> 7.98, still 0.31 -> 0.26.
+# Constant-acceleration models were 3-4x WORSE on hand-moved rockets (they extrapolate the abrupt reversals).
+PREDICTOR = "cv"                          # realistic sim (drops + re-acquisition, scripts/ablation.py): IMM lagged (+5 deg) after every missed detection; CV best
+IMM_Q_CV = 250.0
+IMM_P_STAY = 0.97
+PREDICT_DAMP_TAU_S = 0.0                  # closed-loop grid (scripts/pp_grid.py): damping helped the open-loop forecast but LAGGED sweeps (7.59 vs 6.84 deg)
+MAX_PREDICTION_DEG = 12.0                 # cap on how far ahead the target is extrapolated. 20: 20+ deg overshoot when a flicked rocket stops; 6: lags a sustained swing (replayed real swing: 11.4 -> 9.5 deg RMS at 12)
+KALMAN_MEASUREMENT_NOISE_PX = 4.0         # detector jitter of the box centre
+CONTROL_MAX_DT_S = 0.2
+# exit-path pursuit: when the target is lost because it flew OUT of the frame (last seen near an edge, moving outward), the camera keeps
+# following its predicted path (speed decaying with PURSUIT_TAU_S, at most PURSUIT_MAX_DEG / PURSUIT_TIME_S) so it can be re-acquired as it
+# re-enters; a target that vanishes mid-frame (missed detection, occlusion) still just holds.
+PURSUIT_ENABLED = true
+PURSUIT_EDGE_FRACTION = 0.6
+PURSUIT_MIN_SPEED_DEG_S = 20.0
+PURSUIT_TAU_S = 0.2                        # sim, 12 plant variants: best balance of fly-through capture vs. flick overshoot
+PURSUIT_MAX_DEG = 12.0
+PURSUIT_TIME_S = 0.8
+PURSUIT_LOOKAHEAD_S = 0.3                 # pursue when the PREDICTED image position after this long is outside the edge band (blur-lost flights)
+SUSTAINED_WINDOW_S = 0.33                 # lost mid-frame (blur): pursue only a STEADY motion (flight), not a hand reversal ...
+SUSTAINED_RATIO = 0.6                     # ... = both halves of the window same direction, speed ratio >= this
+PURSUIT_REDECIDE = true
+RESET_FILTER_ON_STOP = false
+PURSUIT_MID_FRAME = false                 # with the 0.5 s tracker coast, chasing mid-frame blur gaps ADDED error (realistic sim 11.2 vs 9.7 deg)
+# search in the direction it went: after the predicted path, keep sweeping that way until found / limit, then hold
+KEEP_FILTER_WHEN_LOST = true              # keep the motion filter through losses (realistic sim, final: 9.66 deg hand-path error, best)
+SEARCH_ENABLED = true
+SEARCH_SPEED_DEG_S = 60.0
+SEARCH_TIME_S = 1.5
+SEARCH_MAX_DEG = 45.0
+# stationary hold (hysteresis, per axis): centred + still -> the axis LOCKS (no motion at all) until the target leaves the wider exit band
+# or really moves. Stops hunting on a still target caused by detector noise / hand tremor seen through the 0.2 s camera delay.
+HOLD_ENABLED = true
+HOLD_ENTER_PX = 20.0                      # lock when the AVERAGE error over HOLD_ENTER_FRAMES frames is inside this and the tilt went nowhere (< 1 deg net)
+HOLD_ENTER_FRAMES = 24                    # 0.8 s at 30 FPS: averages out the ~1 Hz wobble a 0.2 s delay causes around a still target
+HOLD_EXIT_PX = 40.0                       # unlock when |error| > this ...
+HOLD_MAX_TARGET_SPEED_DEG_S = 6.0         # ... or the target's own filtered speed is above this ...
+HOLD_EXIT_FRAMES = 3                      # ... for this many frames in a row
+
+# ------------------------------------------------------------------ tracking / target state machine
+TRACKER_TYPE = "ocsort"                   # ocsort (default, see docs/TRACKER_EVALUATION.md) | bytetrack (mature fallback) | botsort | fasttrack | tracktrack | deepocsort | none
+TRACKER_GMC_METHOD = "none"               # camera-motion compensation for botsort/tracktrack (costs CPU + needs frames)
+ACQUIRE_HITS = 3                          # N detections within the last M frames before the servos may move
+ACQUIRE_WINDOW = 5
+COAST_TIME_S = 0.5                        # TRACKER keeps the lock through missed detections this long. Replay of 31k real frames
+                                          # (scripts/replay_tracker.py): 0.1 -> 0.5 s = losses 16.7 -> 4.7 /min, locked 84 -> 90 %
+CONTROL_COAST_S = 0.1                     # ... but the CONTROLLER drives on the raw prediction only this long, then pursues the decaying
+                                          # predicted path (moving target) or stops (still): no overshoot from a long coast
+REACQUIRE_WINDOW_S = 3.0
+REACQUIRE_HITS = 2
+GATE_SIZE_FACTOR = 2.5                    # wide gate used while looking for the target (acquiring / re-acquiring)
+GATE_MIN_PX = 80.0
+TRACK_GATE_FACTOR = 1.0                   # tight gate while locked: factor x box diagonal + 2 x speed x time since last seen
+RELABEL_CONFIRM_FRAMES = 3                # a track with a DIFFERENT id must win this many frames in a row to take over the lock
+RETURN_TO_CENTER_WHEN_LOST = false        # original behaviour: hold the last angle
+SCAN_IDLE_S = 5.0                          # trigger locked + no target this long -> base pose, then zig-zag scan (0 = off)
+SCAN_ANGLES_DEG = [90, 120, 140, 120, 90, 70, 50, 70]   # TILT rows (Y1), repeated; pan sweeps end to end on each
+SCAN_SPEED_DEG_S = 150.0                   # scan speed (servo top speed ~200)
+
+# ------------------------------------------------------------------ trigger  (DISABLED by default - read docs/TRIGGER.md)
+TRIGGER_ENABLED = true                    # D5 trigger servo, automatic shot cycle (aiming.py)
+TRIGGER_MODE = "auto_aim"                 # still 3 s -> aim at the impact point -> fire | manual = keypress | auto = original
+TRIGGER_STABLE_PX = 5.0
+TRIGGER_STABLE_S = 3.0                    # target stationary this long before a shot
+TRIGGER_CENTER_PX = 15.0                  # auto_aim: body within this of the impact point (px; ~1.1 cm at 75 cm)
+TRIGGER_SEQUENCE_DEG = [40.0]             # shot: straight to 40 deg ...
+TRIGGER_STEP_S = 0.2                      # ... held only while the servo travels (~50 deg), then straight back to rest
+TRIGGER_COOLDOWN_S = 5.0
+TRIGGER_INHIBIT_ON_FRIENDLY = true
+TRIGGER_REARM_AFTER_FIRE = true         # single shot: re-arm required after every firing
+TRIGGER_LOCK_DEG = 40.0                   # trigger LOCKED (loaded); TRIGGER_REST_DEG 90 = load position AND release (the shot)
+TRIGGER_STARTUP_HOLD_S = 6.0              # launch / R (reload): trigger at 90 (load) this long with NO detection, then locks at 40
+RELOAD_RETURN_WINDOW_S = 3.0              # R: target measured this recently -> after the reload the gimbal returns to where it was tracked
+RELOAD_CONFIRM_WHEN_LOADED = true         # R while LOCKED (loaded) would release the round: press R twice ...
+RELOAD_CONFIRM_S = 2.0                    # ... within this many seconds
+# manual control (M): arrow keys turn the gimbal, the HUD shows the detection and where to aim; F fires
+MANUAL_JOG_SPEED_DEG_S = 30.0             # arrow held
+MANUAL_FINE_SPEED_DEG_S = 6.0             # arrow held with SHIFT
+MANUAL_TAP_DEG = 0.5                      # short tap (SHIFT: a fifth of it)
+MANUAL_HOLD_DELAY_S = 0.25                # continuous motion starts after holding this long
+MANUAL_KEY_TIMEOUT_S = 0.25               # no key repeat for this long = released
+MANUAL_ON_TARGET_DEG = 0.75               # firing solution within this on both axes = ON TARGET
+TRIGGER_STABLE_RADIUS_PX = 12.0           # "stationary" = image position within this radius of its mean ...
+TRIGGER_STABLE_CAM_DEG = 0.6              # ... and the camera moved less than this, for TRIGGER_STABLE_S
+# aiming (aiming.py): just before the shot the target is held at the predicted POINT OF IMPACT.
+#   range     = f * AIM_TARGET_LENGTH_CM / rocket length in px (measured along its own axis: standing or lying). LifeCam Cinema 73 deg diagonal
+#               = ~65.6 deg horizontal at 16:9 (CAMERA_HFOV_DEG 65, also measured on the rig)
+#   speed     = 75 cm / 0.15 s = 5.0 m/s; drop = 0.5*g*(R/v)^2 (11 cm at 75 cm, 44 cm at 150 cm)
+#   elevation = the barrel points up just enough to cancel the drop at AIM_ZERO_RANGE_CM (75 cm: shots there were perfect uncorrected)
+#   impact (below the camera axis) = -AIM_BARREL_UP_CM - R*tan(elevation) + drop   ->  40 cm: 5.9 high | 75 cm: 3.2 high | 150 cm: 19 low
+AIM_BARREL_UP_CM = 3.25
+AIM_BARREL_RIGHT_CM = 0.0
+AIM_RANGE_CM = 75.0                       # fallback when the rocket's length cannot be measured
+AIM_TARGET_LENGTH_CM = 21.5               # pink foam rocket, nose to base
+AIM_CAL_RANGE_CM = 75.0
+AIM_CAL_FLIGHT_TIME_S = 0.15
+AIM_ZERO_RANGE_CM = 75.0
+AIM_RANGE_SCALE = 0.7998                  # calibrated 2026-10-03: rocket at a KNOWN 60 cm read 75.0 cm uncorrected (scripts/calibrate_range.py 60)
+AIM_TARGET_WIDTH_CM = 3.30                # effective DIAMETER (55.2 px wide at the known 60 cm): unaffected when the rocket turns toward the camera
+AIM_FORESHORTEN_RATIO = 1.12              # length range > 1.12 x width range = foreshortened -> use the width range
+AIM_X_TOL_PX = 22.0                       # pan tolerance at the shot; beyond it one calm half-gain correction (the fine pan made it hunt)
+AIM_FINE_KP_SCALE = 0.5
+WEB_UI = false                            # browser HUD; main.py enables it for live runs (--classic-ui = old OpenCV windows)
+WEB_UI_HOST = "127.0.0.1"
+WEB_UI_PORT = 8770
+WEB_UI_OPEN = true                        # open it in the RAVAN desktop shell (desktop/, Electron); Chrome / Edge --app as fallback
+STARTUP_SEQUENCE = true                   # app mode: verified ~10 s power-up. Every OK comes from the hardware itself:
+                                          # Arduino HELLO, servo moves acknowledged (A) + confirmed settled (D, firmware 2.1.0),
+                                          # measured camera frames, a real inference on a live frame.
+STARTUP_TILT_TEST_DEG = 20.0              # tilt self-test: up / down this far from SERVO_Y1_CENTER, then back
+STARTUP_PAN_TEST_DEG = 25.0               # pan self-test: left / right this far from SERVO_X_CENTER, then back
+STARTUP_TRIGGER_TEST_DEG = 75.0           # trigger SAFE travel test: rest 90 -> 75 -> rest 90. Stays clear of the 40 deg lock;
+                                          # the trigger was at 90 (open, nothing latched) since the Arduino reset, so nothing can release.
+STARTUP_MOVE_TIMEOUT_S = 2.0              # no Arduino confirmation within this -> that check reports FAILED
+STARTUP_OPTICAL_CHECK = true              # also measure the camera image shift during the tilt / pan moves (when already streaming)
+DISPLAY_STYLE = "hud"                     # camera view: hud (brackets, pills, status bar, matches the telemetry window) | classic
+TELEMETRY_WINDOW = true                   # separate "RAVAN Telemetry" dashboard window (the camera view stays clean)
+TELEMETRY_FPS = 8.0
+AIM_EXACT_BALLISTICS = true               # exact trajectory solve incl. camera pitch (shooting up / down)
+AIM_GRAVITY_COMP = true
+AIM_TRIM_X_PX = 0.0                       # empirical trim from calibration shots (+ = target held further right / lower)
+AIM_TRIM_Y_PX = 0.0
+AIM_USE_BODY_CENTROID = true              # aim at the target's colour centroid (orientation-aware), not its box centre
+AIM_DEADBAND_PX = 4.0                     # while aiming: fine-centre on the impact point (hold off - it could freeze 10-20 px away)
+AIM_SETTLE_S = 0.3
+AIM_GAP_TOLERANCE_S = 0.6                 # missed detections up to this long do not cancel stillness / aiming
+AIM_TIMEOUT_S = 3.0
+DISPLAY_CROSSHAIR = true
+TRIGGER_TOGGLE_ENABLED = true             # ENTER in the tracking window: trigger servo straight to TRIGGER_TOGGLE_DEG, ENTER again straight back
+TRIGGER_TOGGLE_DEG = 40.0                 # (independent of tracking / arming; the trigger servo rests at TRIGGER_REST_DEG)
+TRIGGER_REST_DEG = 90.0                   # trigger servo (D5) rests at 90 deg (= firmware trig rest; the original sweep rested at 10)
+
+# ------------------------------------------------------------------ safety / lifecycle
+MOTION_ENABLED_AT_START = false           # servos stay still until the operator presses 'e'
+PARK_ON_EXIT = true                       # ramp to the centre pose on a normal exit
+PARK_ON_FAULT = false                     # on a fault just hold position
+FRAME_STALL_TIMEOUT_S = 1.0
+MAX_INFERENCE_ERRORS = 5
+
+# ------------------------------------------------------------------ display / debug / logging
+TRACE_ENABLED = false                     # per-frame CSV in output/ (target, error, angles, latencies) for tuning
+DISPLAY_ENABLED = true
+DEBUG_ENABLED = false                     # extra overlay text costs a little time
+DISPLAY_MAX_FPS = 60.0
+DISPLAY_SCALE = 1.0
+WINDOW_NAME = "RAVAN"
+LOG_LEVEL = "INFO"
+LOG_DIR = "logs"

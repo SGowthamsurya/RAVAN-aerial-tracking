@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAVAN 1.0</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="hud.css">
+<link rel="stylesheet" href="init.css">
+</head>
+<body class="initialising">
+<div id="app">
+
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" class="m-ring"/>
+        <path d="M20 4 L20 12 M20 28 L20 36 M4 20 L12 20 M28 20 L36 20" class="m-tick"/>
+        <path d="M20 13 L27 20 L20 27 L13 20 Z" class="m-core"/>
+      </svg>
+      <div class="wordmark"><span class="w-name">RAVAN</span><span class="w-ver">1.0</span></div>
+      <div class="mission">Realtime Autonomous Vision for Aerial Neutralisation</div>
+    </div>
+    <div class="threat" id="threat">
+      <span class="t-label">Threat</span>
+      <span class="t-bars"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="t-state" id="threatState">Standby</span>
+    </div>
+    <div class="clock">
+      <div><span class="k">Session</span><span class="v mono" id="uptime">T+00:00:00</span></div>
+      <div><span class="k">Local</span><span class="v mono" id="clock">--:--:--</span></div>
+    </div>
+  </header>
+
+  <aside class="rail left">
+    <section class="panel">
+      <h2>Systems</h2>
+      <ul class="sys" id="sys"></ul>
+    </section>
+    <section class="panel">
+      <h2>Vision core</h2>
+      <div class="metric"><span class="mv mono" id="fps">--</span><span class="mu">fps</span></div>
+      <canvas class="spark" id="sparkFps" width="240" height="40"></canvas>
+      <div class="kv"><span>Inference</span><b class="mono" id="infer">--</b></div>
+      <div class="kv"><span>End to end</span><b class="mono" id="e2e">--</b></div>
+      <canvas class="spark" id="sparkLat" width="240" height="32"></canvas>
+    </section>
+    <section class="panel">
+      <h2>Configuration</h2>
+      <div class="kv"><span>Detector</span><b id="model">--</b></div>
+      <div class="kv"><span>Tracker</span><b id="tracker">--</b></div>
+      <div class="kv"><span>Predictor</span><b id="predictor">--</b></div>
+      <div class="kv"><span>Min confidence</span><b class="mono" id="confmin">--</b></div>
+      <div class="kv"><span>Camera</span><b class="small" id="camera">--</b></div>
+    </section>
+  </aside>
+
+  <main class="stage">
+    <div class="feed" id="feedWrap">
+      <img id="feed" alt="Live camera feed">
+      <canvas id="ov"></canvas>
+      <div class="scan" aria-hidden="true"></div>
+      <div class="frame-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="nofeed" id="nofeed">Waiting for the camera feed</div>
+    </div>
+    <div class="feed-meta">
+      <span class="mono" id="metaRes">--</span>
+      <span id="metaTrack">Searching</span>
+      <span class="mono" id="metaDets">0 contacts</span>
+    </div>
+  </main>
+
+  <aside class="rail right">
+    <section class="panel">
+      <h2>Servo array <small id="selfTest">self-test</small></h2>
+      <div class="kv"><span>Pan X</span><b class="mono" id="svX">--</b></div>
+      <div class="kv"><span>Tilt Y1 / Y2</span><b class="mono" id="svY">--</b></div>
+      <div class="kv"><span>Trigger</span><b class="mono" id="svT">--</b></div>
+      <div class="kv"><span>Power-up check</span><b class="small" id="svChk">--</b></div>
+    </section>
+    <section class="panel" id="dossier">
+      <h2>Target</h2>
+      <div class="tgt-id"><span class="mono" id="tgtId">No contact</span><span class="tag" id="tgtTag"></span></div>
+      <div class="range"><span class="mono" id="range">--</span><span class="mu">cm</span><span class="rm" id="rangeMethod"></span></div>
+      <div class="bar"><i id="confBar"></i></div>
+      <div class="kv"><span>Confidence</span><b class="mono" id="conf">--</b></div>
+      <div class="kv"><span>Orientation</span><b class="mono" id="orient">--</b></div>
+      <div class="kv"><span>Bearing</span><b class="mono" id="bearing">--</b></div>
+    </section>
+    <section class="panel">
+      <h2>Ballistics</h2>
+      <div class="kv"><span>Gravity drop</span><b class="mono" id="drop">--</b></div>
+      <div class="kv"><span>Target elevation</span><b class="mono" id="elev">--</b></div>
+      <div class="kv"><span>Firing solution</span><b class="mono" id="solution">--</b></div>
+    </section>
+  </aside>
+
+  <footer class="bottom">
+    <div class="gauges">
+      <div class="gauge"><canvas id="gPan" width="200" height="120"></canvas><span>Pan</span></div>
+      <div class="gauge"><canvas id="gTilt" width="200" height="120"></canvas><span>Tilt</span></div>
+      <div class="trig" id="trig"><span class="k">Trigger</span><span class="v mono" id="trigVal">--</span><span class="s" id="trigState">--</span></div>
+    </div>
+    <ol class="seq" id="seq">
+      <li data-p="LOAD">Load</li><li data-p="LOCK">Lock</li><li data-p="HOLD">Hold</li><li data-p="AIM">Aim</li><li data-p="FIRE">Fire</li>
+    </ol>
+    <div class="mode" id="mode"><span class="k">Fire control</span><span class="v" id="modeVal">--</span><span class="s mono" id="shots">0 shots</span></div>
+    <div class="keys">
+      <button data-key="m"><kbd>M</kbd><span id="mLabel">Manual</span></button>
+      <button data-key="f"><kbd>F</kbd><span id="fLabel">Fire</span></button>
+      <button data-key="r"><kbd>R</kbd>Reload</button>
+      <button data-key="a"><kbd>A</kbd>Auto fire</button>
+      <button data-key="enter"><kbd>Enter</kbd>Trigger</button>
+      <button data-key="h"><kbd>H</kbd>Centre</button>
+      <button data-key="q" class="danger"><kbd>Q</kbd>Shut down</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+</div>
+<div class="ini" id="ini">
+  <canvas id="iniFx"></canvas>
+  <div class="ini-frame"><i></i><i></i><i></i><i></i></div>
+  <div class="ini-micro tl">RAVAN-1 <b>//</b> POWER-UP SEQUENCE</div>
+  <div class="ini-micro tr" id="iniMicroT">T+ 0.000 s</div>
+  <div class="ini-micro bl">HOST GPU <b id="iniGpu">PENDING</b></div>
+  <div class="ini-micro br">7 STAGES <b>//</b> HARDWARE-CONFIRMED</div>
+  <div class="ini-ident" id="iniIdent">
+    <svg class="ini-mark" viewBox="0 0 96 96" aria-hidden="true">
+      <circle cx="48" cy="48" r="46" class="r1"/><circle cx="48" cy="48" r="36" class="r2"/>
+      <path d="M48 0 V12 M48 84 V96 M0 48 H12 M84 48 H96" class="tk"/>
+      <path d="M48 26 L70 48 L48 70 L26 48 Z" class="core"/><circle cx="48" cy="48" r="3" class="dot"/>
+    </svg>
+    <div class="ini-word" id="iniWord">RAVAN</div>
+    <div class="ini-rule"></div>
+    <div class="ini-exp"><span class="w"><b>R</b><i>ealtime</i></span><span class="w"><b>A</b><i>utonomous</i></span><span class="w"><b>V</b><i>ision</i></span><span class="w conj"><b>f</b><i>or</i></span><span class="w"><b>A</b><i>erial</i></span><span class="w"><b>N</b><i>eutralisation</i></span></div>
+    <div class="ini-cap">SYSTEM POWER-UP</div>
+  </div>
+  <div class="ini-head">
+    <svg class="hm" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" class="m-ring"/><path d="M20 13 L27 20 L20 27 L13 20 Z" class="m-core"/></svg>
+    <span class="hw">RAVAN</span><span class="hx">System initialisation</span>
+    <div class="ht"><span class="k">Elapsed</span><span class="v" id="iniT">T+00.00</span></div>
+  </div>
+  <div class="ini-run">
+    <div><div class="ini-col-h">Sequence <b>7</b></div><ol class="ini-rail" id="iniRail"></ol></div>
+    <section class="ini-card" id="iniCard">
+      <div class="ini-title"><span class="ix" id="iniIx">01</span><div><h2 id="iniH">ARDUINO LINK</h2><div class="sub" id="iniSub"></div></div></div>
+      <div class="ini-body">
+        <div class="ini-viz" id="iniVizBox"><img src="/stream.mjpg" alt=""><canvas id="iniViz"></canvas></div>
+        <ul class="ini-lines" id="iniLines"></ul>
+      </div>
+    </section>
+    <div class="ini-wire"><div class="ini-col-h">Link traffic <b>live</b></div><ol id="iniWire"></ol></div>
+  </div>
+  <div class="ini-time"><div class="track"><i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i></div>
+    <div class="goal" id="iniGoal"><span>TARGET 10 s</span></div><div class="head" id="iniHead"><span id="iniHeadT"></span></div></div>
+  <div class="ini-final" id="iniFinal"><div class="box">
+    <div class="cap">System initialisation</div>
+    <div class="ini-tiles" id="iniTiles"></div>
+    <div class="ini-verdict" id="iniVerdict"></div><div class="ini-vrule"></div>
+    <ul class="ini-faults" id="iniFaults"></ul><div class="ini-prompt" id="iniPrompt"></div>
+  </div></div>
+</div>
+<script src="init.js"></script>
+<script src="hud.js"></script>
+</body>
+</html>

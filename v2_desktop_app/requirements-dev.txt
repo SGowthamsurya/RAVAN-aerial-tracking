@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8
+mypy>=1.10
+ruff>=0.5
+reportlab>=4.0              # generates docs/RAVAN_3_Servo_Arduino_Wiring.pdf (scripts/make_wiring_pdf.py)

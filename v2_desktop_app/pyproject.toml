@@ -1,0 +1,31 @@
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+extend-exclude = [".venv", "tests/firmware_host/build", "docs/legacy"]    # docs/legacy = the ORIGINAL files, kept untouched
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "SIM", "RUF100"]
+ignore = [
+    "E501",    # long lines are acceptable in the dense tables/overlays
+    "E731",    # lambda assignment used for tiny factories
+    "E741",
+    "SIM108", "SIM105", "B905", "E702",
+    "UP006", "UP007", "UP035", "UP037", "UP045",   # keep typing.Optional/List style consistent with the rest of the code base
+    "B008",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011", "B017", "SIM117", "F841", "SIM115", "B007"]
+"scripts/*" = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = false
+warn_redundant_casts = true
+check_untyped_defs = true
+exclude = ["^\\.venv/", "^tests/firmware_host/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

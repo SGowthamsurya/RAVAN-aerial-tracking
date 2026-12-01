@@ -1,0 +1,57 @@
+# RAVAN RF-DETR on the Raspberry Pi 5. Edit values here; nothing in the code needs to change.
+# Relative paths are relative to the rpi5_rf_detr folder (wherever you copied it). Any key can also be overridden on the command line:
+#     ./run.sh --set CAMERA_INDEX=1 --set INFERENCE_THREADS=3
+# Values are the PC app's values (RAVAN_App/config/ravan.toml, Model B) wherever they still apply.
+
+# ------------------------------------------------------------------ model / inference
+MODEL_PATH = "models/ravan_model_b.onnx"  # RAVAN Model B (RF-DETR Small @ 512) = models/model_b/ravan_model_b.pth exported to ONNX, FP32
+INFERENCE_THREADS = 4                     # ONNX Runtime threads (Pi 5 has 4 cores; 0 = all)
+EXACT_RESIZE = true                       # resize like the PC's GPU path (float). false = resize the 8-bit frame (marginally cheaper)
+MODEL_CONF_FLOOR = 0.8                    # user decision 2026-10-03: ONLY detections >= 0.80 are tracked (PC: MODEL_B_CONF_FLOOR)
+CONFIDENCE_THRESHOLD = 0.8                # user decision 2026-10-03 (PC: MODEL_B_CONFIDENCE_THRESHOLD)
+RETAIN_CONFIDENCE_THRESHOLD = 0.8         # user decision 2026-10-03 (PC: MODEL_B_RETAIN_CONFIDENCE_THRESHOLD)
+NMS_CONFIDENCE_FLOOR = 0.8                # user decision 2026-10-03
+COLOR_RESOLVE = true                      # Foe / Friendly by the colour of the detected box (as the PC app runs Model B)
+PATH_PREDICTION = true                    # draw the predicted path (+100 / +200 / +300 ms)
+WARMUP_ITERATIONS = 3
+
+# ------------------------------------------------------------------ camera
+SOURCE = "camera"                         # "camera", or a video file / image folder / image path for replay
+CAMERA_BACKEND = "v4l2"                   # v4l2 = USB webcam | rpicam = Raspberry Pi camera module (CSI, via rpicam-vid)
+CAMERA_INDEX = -1                         # -1 = auto: the single USB webcam (refuses to guess if there are several). N = /dev/videoN.
+                                          # `./run.sh --list-cameras` shows them. With rpicam: -1 = first camera module, N = camera N
+CAMERA_FOURCC = "MJPG"                    # requested; a camera without MJPG (e.g. LifeCam: YUY2 only) delivers its own format
+CAMERA_WIDTH = 1280
+CAMERA_HEIGHT = 720
+CAMERA_FPS = 30
+CAMERA_BUFFER_SIZE = 1
+CAMERA_STALL_TIMEOUT_S = 2.0
+CAMERA_RECONNECT = true
+CAMERA_EXPOSURE = -6.0                    # fixed exposure, log2 seconds (-6 = 1/64 s, as on the PC: auto-exposure dropped the LifeCam to 15 FPS indoors); 0 = auto
+
+# ------------------------------------------------------------------ tracking / target state machine (same values as the PC)
+TRACKER_TYPE = "ocsort"                   # ocsort (same OC-SORT as the PC, vendored without PyTorch) | none
+ACQUIRE_HITS = 3                          # N detections within the last M processed frames before a target is locked
+ACQUIRE_WINDOW = 5
+COAST_TIME_S = 0.5                        # keep the lock through missed detections this long
+REACQUIRE_WINDOW_S = 3.0
+REACQUIRE_HITS = 2
+GATE_SIZE_FACTOR = 2.5
+GATE_MIN_PX = 80.0
+TRACK_GATE_FACTOR = 1.0
+RELABEL_CONFIRM_FRAMES = 3
+
+# ------------------------------------------------------------------ lifecycle
+FRAME_STALL_TIMEOUT_S = 1.0               # never below 4x the measured inference time (pipeline.py)
+MAX_INFERENCE_ERRORS = 5
+
+# ------------------------------------------------------------------ display / debug / logging
+DISPLAY_ENABLED = true                    # run.sh switches to headless automatically when there is no desktop session
+DISPLAY_STYLE = "hud"                     # hud | classic
+DISPLAY_CROSSHAIR = true
+DEBUG_ENABLED = false
+DISPLAY_MAX_FPS = 60.0
+DISPLAY_SCALE = 1.0
+WINDOW_NAME = "RAVAN"
+LOG_LEVEL = "INFO"
+LOG_DIR = "logs"

@@ -1,0 +1,14 @@
+{
+  "name": "ravan-desktop",
+  "productName": "RAVAN",
+  "version": "1.0.0",
+  "description": "RAVAN - Realtime Autonomous Vision for Aerial Neutralisation (desktop shell)",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^38.0.0"
+  }
+}

@@ -1,0 +1,22 @@
+# RAVAN runtime requirements for a SHARED copy of the app (any PC, Python 3.10-3.12).
+#
+# Unlike requirements.txt (pinned to the cu128 build this dev machine's RTX 50-series/Blackwell GPU needs), this pins the
+# cu121 build: NVIDIA's CUDA 12.1 wheels, which run on any Ampere/Turing/Pascal-or-newer GPU (GTX 10xx and up, incl. RTX
+# 30xx/40xx laptops) AND run fine on a CPU-only PC (CUDA ops just aren't used - preflight.py / config.py pick DEVICE=cpu
+# automatically when torch.cuda.is_available() is False). Pinned, not "whatever pip resolves today", so the install is
+# the same build on every PC this gets shared to.
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+torch==2.5.1+cu121
+torchvision==0.20.1+cu121
+
+ultralytics==8.4.171        # YOLO model loading + tracker implementations (ByteTrack, BoT-SORT, OC-SORT, FastTracker, ...)
+opencv-python==4.12.0.88    # camera capture (DirectShow/MSMF) and display
+pyserial==3.5               # Arduino link
+numpy>=1.26,<2.3           # opencv-python 4.12 requires numpy < 2.3
+scipy>=1.11                 # used by the Ultralytics trackers
+lapx>=0.5.12                # linear assignment for the trackers (maintained fork of `lap`; installed explicitly so Ultralytics never auto-installs)
+psutil>=5.9                 # CPU monitor in benchmark mode
+nvidia-ml-py>=12            # GPU utilisation / clocks / power in benchmark mode (optional; falls back to nvidia-smi)
+pyyaml>=6
+cv2-enumerate-cameras>=1.1  # maps OpenCV camera indices to Windows device names

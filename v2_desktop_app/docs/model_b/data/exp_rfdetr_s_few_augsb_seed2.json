@@ -1,0 +1,232 @@
+{
+ "protocol": "few_foam",
+ "part": "test",
+ "idle_gpu": {
+  "util_mean": 4.0,
+  "util_max": 4.0,
+  "used_mb": 1234.0234375,
+  "free_mb": 6916.9765625,
+  "total_mb": 8151.0
+ },
+ "op_conf": 0.5,
+ "engines": {
+  "rfdetr:E:\\RAVAN\\RAVAN_PC\\models\\ravan_custom\\model_b\\training\\rfdetr_s_few_augsb_seed2\\checkpoint_best_total.pth": {
+   "still_all": {
+    "images": 93,
+    "gt_boxes": 93,
+    "mAP50": 0.9735983613794064,
+    "mAP50_95": 0.6880900418630861,
+    "per_class": {
+     "Foe": {
+      "AP50": 0.9735983613794064,
+      "AP50_95": 0.6880900418630861,
+      "n_gt": 93
+     },
+     "Friendly": null
+    },
+    "recall@op": 0.9354838709677419,
+    "precision@op": 0.9157894736842105,
+    "op_conf": 0.5,
+    "FP_per_image@op": 0.08602150537634409,
+    "centre_err_px": 9.467682684616538,
+    "small_gt": 0,
+    "small_recall@op": NaN,
+    "class_confusions@op": 0,
+    "recall@FP/img<=0.05": 0.8279569892473119,
+    "recall@FP/img<=0.1": 0.946236559139785,
+    "recall@FP/img<=0.5": 1.0,
+    "latency_ms_mean": 6.562838709605883,
+    "ci95": {
+     "mAP50": [
+      0.9249881260140386,
+      0.9999999999999999
+     ],
+     "recall@op": [
+      0.8444444444444444,
+      1.0
+     ],
+     "precision@op": [
+      0.8332894736842106,
+      0.978494623655914
+     ]
+    }
+   },
+   "negatives": {
+    "images": 93,
+    "FP_per_image@op": 0.08602150537634409,
+    "images_with_FP@op": 0.07526881720430108,
+    "max_conf_median": 0.17981843650341034,
+    "max_conf_p95": 0.5554339647293091,
+    "FP_per_image@0.3": 0.1827956989247312
+   },
+   "still_landscape": {
+    "images": 23,
+    "gt_boxes": 23,
+    "mAP50": 1.0,
+    "mAP50_95": 0.6827937299931042,
+    "per_class": {
+     "Foe": {
+      "AP50": 1.0,
+      "AP50_95": 0.6827937299931042,
+      "n_gt": 23
+     },
+     "Friendly": null
+    },
+    "recall@op": 1.0,
+    "precision@op": 0.9583333333333334,
+    "op_conf": 0.5,
+    "FP_per_image@op": 0.043478260869565216,
+    "centre_err_px": 8.640389925710194,
+    "small_gt": 0,
+    "small_recall@op": NaN,
+    "class_confusions@op": 0,
+    "recall@FP/img<=0.05": 1.0,
+    "recall@FP/img<=0.1": 1.0,
+    "recall@FP/img<=0.5": 1.0,
+    "latency_ms_mean": 5.771573913079919,
+    "ci95": {
+     "mAP50": [
+      0.9999999999999999,
+      1.0
+     ],
+     "recall@op": [
+      1.0,
+      1.0
+     ],
+     "precision@op": [
+      0.875,
+      1.0
+     ]
+    }
+   },
+   "video": {
+    "slow": {
+     "missed_frame_rate": 0.0,
+     "dropouts_per_100_frames": 0.0,
+     "longest_run_fraction": 1.0,
+     "mean_run_length": 45.0,
+     "p_detect_given_prev_detect": 1.0,
+     "frames_to_acquire": 0.0,
+     "conf_std": 0.038024400608800475,
+     "conf_abs_diff": 0.028790399883732654,
+     "centre_err_px": 10.587523088187906,
+     "centre_jitter_px": 2.9590828364465778,
+     "box_size_jitter": 0.022647260050415566,
+     "FP_per_frame": 0.0,
+     "latency_ms_mean": 6.033559999815663,
+     "latency_ms_p99": 9.214378667044613,
+     "clips": 3,
+     "target_frames": 135
+    },
+    "medium": {
+     "missed_frame_rate": 0.2222222222222222,
+     "dropouts_per_100_frames": 5.185185185185186,
+     "longest_run_fraction": 0.6888888888888888,
+     "mean_run_length": 23.09523809523809,
+     "p_detect_given_prev_detect": 0.8589147286821706,
+     "frames_to_acquire": 2.6666666666666665,
+     "conf_std": 0.052149998862377166,
+     "conf_abs_diff": 0.06650925228778075,
+     "centre_err_px": 13.644068604565788,
+     "centre_jitter_px": 6.192126027563876,
+     "box_size_jitter": 0.05101847684012461,
+     "FP_per_frame": 0.05185185185185185,
+     "latency_ms_mean": 5.79694592578798,
+     "latency_ms_p99": 7.909146665673084,
+     "clips": 3,
+     "target_frames": 135
+    },
+    "fast": {
+     "missed_frame_rate": 0.0,
+     "dropouts_per_100_frames": 0.0,
+     "longest_run_fraction": 1.0,
+     "mean_run_length": 45.0,
+     "p_detect_given_prev_detect": 1.0,
+     "frames_to_acquire": 0.0,
+     "conf_std": 0.03867177906044319,
+     "conf_abs_diff": 0.03032437553911498,
+     "centre_err_px": 10.089056456337241,
+     "centre_jitter_px": 4.561197234161264,
+     "box_size_jitter": 0.04641448162915914,
+     "FP_per_frame": 0.014814814814814815,
+     "latency_ms_mean": 6.176063703848437,
+     "latency_ms_p99": 9.2239573331608,
+     "clips": 3,
+     "target_frames": 135
+    },
+    "small": {
+     "missed_frame_rate": 0.45925925925925926,
+     "dropouts_per_100_frames": 5.9259259259259265,
+     "longest_run_fraction": 0.2518518518518518,
+     "mean_run_length": 7.483333333333333,
+     "p_detect_given_prev_detect": 0.7861111111111111,
+     "frames_to_acquire": 0.6666666666666666,
+     "conf_std": 0.06568383264053347,
+     "conf_abs_diff": 0.06819919617951588,
+     "centre_err_px": 2.5462426854527727,
+     "centre_jitter_px": 1.846348335284153,
+     "box_size_jitter": 0.0725601515452427,
+     "FP_per_frame": 0.0,
+     "latency_ms_mean": 6.623833333368464,
+     "latency_ms_p99": 10.020239999818545,
+     "clips": 3,
+     "target_frames": 135
+    },
+    "blur": {
+     "missed_frame_rate": 0.0,
+     "dropouts_per_100_frames": 0.0,
+     "longest_run_fraction": 1.0,
+     "mean_run_length": 45.0,
+     "p_detect_given_prev_detect": 1.0,
+     "frames_to_acquire": 0.0,
+     "conf_std": 0.04137443569993948,
+     "conf_abs_diff": 0.05729882599729481,
+     "centre_err_px": 14.581222204588814,
+     "centre_jitter_px": 12.56374148341419,
+     "box_size_jitter": 0.1423401571237872,
+     "FP_per_frame": 0.007407407407407408,
+     "latency_ms_mean": 6.271149629470461,
+     "latency_ms_p99": 9.494550666665114,
+     "clips": 3,
+     "target_frames": 135
+    },
+    "clutter": {
+     "missed_frame_rate": 0.16296296296296298,
+     "dropouts_per_100_frames": 12.592592592592593,
+     "longest_run_fraction": 0.4962962962962963,
+     "mean_run_length": 15.077777777777778,
+     "p_detect_given_prev_detect": 0.790077519379845,
+     "frames_to_acquire": 0.3333333333333333,
+     "conf_std": 0.08782251616162969,
+     "conf_abs_diff": 0.07192808234217099,
+     "centre_err_px": 7.22860501933044,
+     "centre_jitter_px": 5.154184030800037,
+     "box_size_jitter": 0.05948148239464068,
+     "FP_per_frame": 0.044444444444444446,
+     "latency_ms_mean": 5.9121111111987075,
+     "latency_ms_p99": 7.491578666085843,
+     "clips": 3,
+     "target_frames": 135
+    },
+    "ALL": {
+     "missed_frame_rate": 0.14074074074074072,
+     "dropouts_per_100_frames": 3.9506172839506175,
+     "longest_run_fraction": 0.7395061728395061,
+     "mean_run_length": 30.109391534391534,
+     "p_detect_given_prev_detect": 0.9058505598621878,
+     "frames_to_acquire": 0.6111111111111112,
+     "conf_std": 0.05395449383895391,
+     "conf_abs_diff": 0.053841688704935,
+     "centre_err_px": 9.779453009743825,
+     "centre_jitter_px": 5.546113324611683,
+     "box_size_jitter": 0.065743668263895,
+     "FP_per_frame": 0.019753086419753086,
+     "latency_ms_mean": 6.135610617248285,
+     "latency_ms_p99": 8.892308666408,
+     "clips": 18,
+     "target_frames": 810
+    }
+   }
+  }
+ }
+}

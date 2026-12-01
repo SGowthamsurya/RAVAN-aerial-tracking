@@ -1,0 +1,20 @@
+# RAVAN PC runtime requirements. Python 3.10 - 3.12 (tested with 3.11).
+#
+# PyTorch MUST be the CUDA 12.8 build for an RTX 50-series GPU (Blackwell, sm_120). Older CUDA builds (cu118/cu121/cu124)
+# report "CUDA available" and then fail on the first operation with "no kernel image is available".
+# The extra index below makes `pip install -r requirements.txt` pick the right wheels.
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+
+ultralytics==8.4.171        # YOLO model loading + tracker implementations (ByteTrack, BoT-SORT, OC-SORT, FastTracker, ...)
+opencv-python==4.12.0.88    # camera capture (DirectShow/MSMF) and display
+pyserial==3.5               # Arduino link
+numpy>=1.26,<2.3           # opencv-python 4.12 requires numpy < 2.3
+scipy>=1.11                 # used by the Ultralytics trackers
+lapx>=0.5.12                # linear assignment for the trackers (maintained fork of `lap`; installed explicitly so Ultralytics never auto-installs)
+psutil>=5.9                 # CPU monitor in benchmark mode
+nvidia-ml-py>=12            # GPU utilisation / clocks / power in benchmark mode (optional; falls back to nvidia-smi)
+pyyaml>=6
+cv2-enumerate-cameras>=1.1  # maps OpenCV camera indices to Windows device names (detection_test.py uses it to find the INTEGRATED webcam; opens nothing)

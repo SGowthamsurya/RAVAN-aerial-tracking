@@ -1,0 +1,7 @@
+# RAVAN RF-DETR on the Raspberry Pi 5 (64-bit Raspberry Pi OS, aarch64, Python 3.11 - 3.13). Installed by ./setup.sh into ./.venv
+# Every package has a prebuilt aarch64 wheel on PyPI: nothing is compiled on the Pi. These are the exact versions verified with this folder.
+# No PyTorch, no CUDA, no Ultralytics: the model runs in ONNX Runtime, the OC-SORT tracker is vendored in ocsort/.
+onnxruntime==1.30.0          # RF-DETR inference on the CPU (ARM64 NEON kernels)
+opencv-python==4.12.0.88     # camera (V4L2), image resize / colour conversion, the display window
+numpy>=2,<2.3                # opencv-python 4.12 requires numpy >= 2, < 2.3 (2.2.6 verified)
+lapx==0.10.0                 # linear assignment for the OC-SORT tracker (same package / version as on the PC)

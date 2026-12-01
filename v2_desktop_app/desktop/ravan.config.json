@@ -1,0 +1,4 @@
+{
+  "python": "E:\\RAVAN\\RAVAN_PC\\.venv_train\\Scripts\\python.exe",
+  "args": ["main.py", "--model", "b", "--enable-motion"]
+}

@@ -1,0 +1,64 @@
+{
+ "protocol": "few_foam",
+ "part": "test",
+ "idle_gpu": {
+  "util_mean": 4.133333333333334,
+  "util_max": 5.0,
+  "used_mb": 1375.01171875,
+  "free_mb": 6775.98828125,
+  "total_mb": 8151.0
+ },
+ "op_conf": 0.5,
+ "engines": {
+  "A": {
+   "negatives": {
+    "images": 93,
+    "FP_per_image@op": 0.0,
+    "images_with_FP@op": 0.0,
+    "max_conf_median": 0.0,
+    "max_conf_p95": 0.0,
+    "FP_per_image@0.3": 0.0
+   }
+  },
+  "pt:E:/RAVAN/yolo/my_model2.pt": {
+   "negatives": {
+    "images": 93,
+    "FP_per_image@op": 0.03225806451612903,
+    "images_with_FP@op": 0.03225806451612903,
+    "max_conf_median": 0.0,
+    "max_conf_p95": 0.31235351562499986,
+    "FP_per_image@0.3": 0.06451612903225806
+   }
+  },
+  "pt:E:/RAVAN/RAVAN_PC/models/ravan_custom/model_b/training/yolo11n_few_plain/weights/best.pt": {
+   "negatives": {
+    "images": 93,
+    "FP_per_image@op": 0.0,
+    "images_with_FP@op": 0.0,
+    "max_conf_median": 0.0,
+    "max_conf_p95": 0.10068359374999786,
+    "FP_per_image@0.3": 0.010752688172043012
+   }
+  },
+  "pt:E:/RAVAN/RAVAN_PC/models/ravan_custom/model_b/training/yolo11n_few_blur/weights/best.pt": {
+   "negatives": {
+    "images": 93,
+    "FP_per_image@op": 0.021505376344086023,
+    "images_with_FP@op": 0.021505376344086023,
+    "max_conf_median": 0.0,
+    "max_conf_p95": 0.12695312499999728,
+    "FP_per_image@0.3": 0.053763440860215055
+   }
+  },
+  "rfdetr:E:/RAVAN/RAVAN_PC/models/ravan_custom/model_b/training/rfdetr_s_few_plain/checkpoint_best_total.pth": {
+   "negatives": {
+    "images": 93,
+    "FP_per_image@op": 0.053763440860215055,
+    "images_with_FP@op": 0.053763440860215055,
+    "max_conf_median": 0.15027806162834167,
+    "max_conf_p95": 0.5180862665176387,
+    "FP_per_image@0.3": 0.1827956989247312
+   }
+  }
+ }
+}

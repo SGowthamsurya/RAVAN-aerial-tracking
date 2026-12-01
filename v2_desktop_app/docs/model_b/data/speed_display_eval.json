@@ -1,0 +1,51 @@
+{
+ "rocket_cm": 25.0,
+ "model": "E:\\RAVAN\\RAVAN_PC\\models\\model_b\\ravan_model_b.pth",
+ "by_bin": {
+  "0-5 km/h": {
+   "n": 170,
+   "displayed": 141,
+   "coverage": 0.8294117647058824,
+   "median_abs_err_kmh": 0.2805461917455485,
+   "p90_abs_err_kmh": 1.5511280672724286,
+   "within_3kmh_or_25pct": 0.9716312056737588,
+   "mean_signed_err_kmh": 0.11859908936618527
+  },
+  "5-10 km/h": {
+   "n": 44,
+   "displayed": 18,
+   "coverage": 0.4090909090909091,
+   "median_abs_err_kmh": 2.0908897677891614,
+   "p90_abs_err_kmh": 4.660372922476048,
+   "within_3kmh_or_25pct": 0.6666666666666666,
+   "mean_signed_err_kmh": -2.008822501023179
+  },
+  "10-15 km/h": {
+   "n": 20,
+   "displayed": 1,
+   "coverage": 0.05,
+   "median_abs_err_kmh": 7.669104479752689,
+   "p90_abs_err_kmh": 7.669104479752689,
+   "within_3kmh_or_25pct": 0.0,
+   "mean_signed_err_kmh": -7.669104479752689
+  },
+  "15-inf km/h": {
+   "n": 49,
+   "displayed": 8,
+   "coverage": 0.16326530612244897,
+   "median_abs_err_kmh": 7.788842456525833,
+   "p90_abs_err_kmh": 32.45448940619355,
+   "within_3kmh_or_25pct": 0.125,
+   "mean_signed_err_kmh": -14.246766727909245
+  }
+ },
+ "all": {
+  "n": 283,
+  "displayed": 168,
+  "coverage": 0.5936395759717314,
+  "median_abs_err_kmh": 0.41986418565018246,
+  "p90_abs_err_kmh": 3.322218909612338,
+  "within_3kmh_or_25pct": 0.8928571428571429,
+  "mean_signed_err_kmh": -0.8397593554810224
+ }
+}

@@ -1,0 +1,439 @@
+{
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "rounds": 3,
+ "ceiling_s": 4.0,
+ "live_s": 8.0,
+ "frames_for_ceiling": 90,
+ "models": {
+  "A": {
+   "label": "RAVAN CUSTOM",
+   "path": "E:\\RAVAN\\RAVAN_PC\\models\\ravan_custom\\ravan_model.pt",
+   "precision": "FP16",
+   "ceiling": {
+    "fps": 570.5047906399403,
+    "fps_low1": 367.48940690815715,
+    "latency_ms": {
+     "mean": 1.7401348714973328,
+     "min": 1.4690000025439076,
+     "max": 4.5226000002003275,
+     "p50": 1.658950001001358,
+     "p99": 2.4583240012725582
+    },
+    "pre_ms": 0.6673511132626755,
+    "forward_ms": 1.0279352895776246,
+    "post_ms": 0.22107942209338297,
+    "frames": 6845,
+    "gpu_util": 73.59649122807018,
+    "gpu_clock": 2558.3157894736846,
+    "gpu_power": 44.73087719298246,
+    "cpu_proc": 82.10888888888888,
+    "window_fps": [
+     575.4,
+     562.5,
+     573.6
+    ]
+   },
+   "live": {
+    "fps": 30.0287284301858,
+    "fps_low1": 13.953904204269731,
+    "latency_ms": {
+     "mean": 2.1851051248211113,
+     "min": 1.637599998502992,
+     "max": 7.372300002316479,
+     "p50": 1.988399995752843,
+     "p99": 6.830607996744215
+    },
+    "e2e_ms": {
+     "mean": 2.3685626039268426,
+     "min": 1.753899996401742,
+     "max": 7.517700003518257,
+     "p50": 2.176949998101918,
+     "p99": 7.023604001515194
+    },
+    "frame_age_ms": {
+     "mean": 0.16332548487164955,
+     "min": 0.10270000348100439,
+     "max": 0.43139999615959823,
+     "p50": 0.14755000302102417,
+     "p99": 0.29855799752112944
+    },
+    "camera_fps": 30.027923646394978,
+    "window_camera_fps": [
+     30.0,
+     30.1,
+     30.1
+    ],
+    "stale_dropped": 0,
+    "idle_fraction": 0.9374554298967617,
+    "gpu_util": 9.324786324786325,
+    "cpu_proc": 9.997849462365592,
+    "frames": 719,
+    "window_fps": [
+     30.0,
+     30.1,
+     30.1
+    ]
+   }
+  },
+  "B": {
+   "label": "FAST GENERIC DETECTOR",
+   "path": "E:\\RAVAN\\RAVAN_PC\\models\\fast_detector\\yolo11n_coco.pt",
+   "precision": "FP16",
+   "ceiling": {
+    "fps": 540.9830588126322,
+    "fps_low1": 357.34620435992514,
+    "latency_ms": {
+     "mean": 1.8308699260607815,
+     "min": 1.5602999992552213,
+     "max": 7.017199997790158,
+     "p50": 1.7487999975855928,
+     "p99": 2.5263959980657082
+    },
+    "pre_ms": 0.6795518243369444,
+    "forward_ms": 1.0746987467091893,
+    "post_ms": 0.2566247876152684,
+    "frames": 6491,
+    "gpu_util": 72.36842105263158,
+    "gpu_clock": 2511.3333333333335,
+    "gpu_power": 44.85510526315789,
+    "cpu_proc": 91.81777777777778,
+    "window_fps": [
+     544.4,
+     536.8,
+     541.8
+    ]
+   },
+   "live": {
+    "fps": 30.11974391146726,
+    "fps_low1": 14.622799240810778,
+    "latency_ms": {
+     "mean": 2.3383328254587616,
+     "min": 1.7602000007173046,
+     "max": 7.63060000463156,
+     "p50": 2.0824000021093525,
+     "p99": 6.790002995621762
+    },
+    "e2e_ms": {
+     "mean": 2.5610847646263144,
+     "min": 1.931999999214895,
+     "max": 7.792100004735403,
+     "p50": 2.307199996721465,
+     "p99": 7.0261130005383166
+    },
+    "frame_age_ms": {
+     "mean": 0.1923371190593805,
+     "min": 0.10059999476652592,
+     "max": 0.5629000006592833,
+     "p50": 0.1962000023922883,
+     "p99": 0.3516380015207687
+    },
+    "camera_fps": 30.11884994429174,
+    "window_camera_fps": [
+     30.2,
+     30.1,
+     30.1
+    ],
+    "stale_dropped": 0,
+    "idle_fraction": 0.9350634401554698,
+    "gpu_util": 9.606837606837606,
+    "cpu_proc": 10.43195564516129,
+    "frames": 719,
+    "window_fps": [
+     30.2,
+     30.1,
+     30.1
+    ]
+   }
+  }
+ },
+ "load": {
+  "vram_start": {
+   "device_used_mb": 1218.11328125,
+   "device_free_mb": 6932.44921875,
+   "device_total_mb": 8150.5625,
+   "torch_allocated_mb": 8.125,
+   "torch_reserved_mb": 22.0
+  },
+  "vram_after": {
+   "RAVAN CUSTOM": {
+    "device_used_mb": 1364.36328125,
+    "device_free_mb": 6786.19921875,
+    "device_total_mb": 8150.5625,
+    "torch_allocated_mb": 78.5771484375,
+    "torch_reserved_mb": 142.0
+   },
+   "FAST GENERIC DETECTOR": {
+    "device_used_mb": 1430.36328125,
+    "device_free_mb": 6720.19921875,
+    "device_total_mb": 8150.5625,
+    "torch_allocated_mb": 117.83984375,
+    "torch_reserved_mb": 208.0
+   }
+  },
+  "load_seconds": {
+   "RAVAN CUSTOM": 12.060253399999056,
+   "FAST GENERIC DETECTOR": 2.478849099999934
+  },
+  "notes": []
+ },
+ "models_facts": [
+  {
+   "key": "A",
+   "label": "RAVAN CUSTOM",
+   "role": "custom",
+   "path": "E:\\RAVAN\\RAVAN_PC\\models\\ravan_custom\\ravan_model.pt",
+   "state": "ready",
+   "ravan_compatible": true,
+   "model": "E:\\RAVAN\\RAVAN_PC\\models\\ravan_custom\\ravan_model.pt",
+   "classes": {
+    "0": "Foe",
+    "1": "Friendly"
+   },
+   "target_class": "Foe (id 0)",
+   "friendly_ids": [
+    1
+   ],
+   "device": "cuda",
+   "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "dtype": "float16",
+   "model_device": "cuda:0",
+   "model_dtype": "float16",
+   "network_input": "640x384 (letterboxed, stride 32)",
+   "trained_imgsz": 640,
+   "parameters": 2582542,
+   "backend": "PyTorch 2.11.0+cu128 CUDA 12.8 cuDNN 91900 / CUDA-graph replay / channels_last / FLOAT16",
+   "format": ".pt PyTorch checkpoint (Ultralytics 8.3.78 detect, base yolo11n.pt)",
+   "sha256": "12a63ddd518711f3adc70cde7fb715b1ebdb24ae5037fbfd585ebf4cc738acff",
+   "identity": "SHA-256 matches the RAVAN provenance record",
+   "trained_imgsz_meta": "640",
+   "file_mb": 5.22
+  },
+  {
+   "key": "B",
+   "label": "FAST GENERIC DETECTOR",
+   "role": "fast",
+   "path": "E:\\RAVAN\\RAVAN_PC\\models\\fast_detector\\yolo11n_coco.pt",
+   "state": "ready",
+   "ravan_compatible": false,
+   "model": "E:\\RAVAN\\RAVAN_PC\\models\\fast_detector\\yolo11n_coco.pt",
+   "classes": {
+    "0": "person",
+    "1": "bicycle",
+    "2": "car",
+    "3": "motorcycle",
+    "4": "airplane",
+    "5": "bus",
+    "6": "train",
+    "7": "truck",
+    "8": "boat",
+    "9": "traffic light",
+    "10": "fire hydrant",
+    "11": "stop sign",
+    "12": "parking meter",
+    "13": "bench",
+    "14": "bird",
+    "15": "cat",
+    "16": "dog",
+    "17": "horse",
+    "18": "sheep",
+    "19": "cow",
+    "20": "elephant",
+    "21": "bear",
+    "22": "zebra",
+    "23": "giraffe",
+    "24": "backpack",
+    "25": "umbrella",
+    "26": "handbag",
+    "27": "tie",
+    "28": "suitcase",
+    "29": "frisbee",
+    "30": "skis",
+    "31": "snowboard",
+    "32": "sports ball",
+    "33": "kite",
+    "34": "baseball bat",
+    "35": "baseball glove",
+    "36": "skateboard",
+    "37": "surfboard",
+    "38": "tennis racket",
+    "39": "bottle",
+    "40": "wine glass",
+    "41": "cup",
+    "42": "fork",
+    "43": "knife",
+    "44": "spoon",
+    "45": "bowl",
+    "46": "banana",
+    "47": "apple",
+    "48": "sandwich",
+    "49": "orange",
+    "50": "broccoli",
+    "51": "carrot",
+    "52": "hot dog",
+    "53": "pizza",
+    "54": "donut",
+    "55": "cake",
+    "56": "chair",
+    "57": "couch",
+    "58": "potted plant",
+    "59": "bed",
+    "60": "dining table",
+    "61": "toilet",
+    "62": "tv",
+    "63": "laptop",
+    "64": "mouse",
+    "65": "remote",
+    "66": "keyboard",
+    "67": "cell phone",
+    "68": "microwave",
+    "69": "oven",
+    "70": "toaster",
+    "71": "sink",
+    "72": "refrigerator",
+    "73": "book",
+    "74": "clock",
+    "75": "vase",
+    "76": "scissors",
+    "77": "teddy bear",
+    "78": "hair drier",
+    "79": "toothbrush"
+   },
+   "target_class": "none: this model has no 'Foe' class",
+   "friendly_ids": [],
+   "device": "cuda",
+   "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "dtype": "float16",
+   "model_device": "cuda:0",
+   "model_dtype": "float16",
+   "network_input": "640x384 (letterboxed, stride 32)",
+   "trained_imgsz": 640,
+   "parameters": 2616248,
+   "backend": "PyTorch 2.11.0+cu128 CUDA 12.8 cuDNN 91900 / CUDA-graph replay / channels_last / FLOAT16",
+   "head_layout": "YOLOv8/11-style (xywh + class scores) + CPU NMS",
+   "format": ".pt PyTorch checkpoint (Ultralytics 8.2.100 detect, base yolo11n.yaml)",
+   "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+   "file_mb": 5.35,
+   "trained_imgsz_meta": "640",
+   "identity": "GENERIC: does not contain the RAVAN classes (Foe / Friendly)"
+  }
+ ],
+ "switch_test": {
+  "switches_requested": 30,
+  "switches_applied": 30,
+  "apply_us": {
+   "mean": 115.02000027879451,
+   "min": 77.4000000092201,
+   "max": 165.99999798927456,
+   "p50": 112.749999971129,
+   "p99": 161.27299786603544
+  },
+  "extra_latency_first3_ms": {
+   "mean": 0.1595494423478764,
+   "min": -0.34779999987222254,
+   "max": 3.9591499989910517,
+   "p50": -0.043375001041567884,
+   "p99": 3.8313459971686825
+  },
+  "frame_gap_at_switch_ms": {
+   "mean": 32.94609666627366,
+   "min": 22.14770000136923,
+   "max": 47.665099998994265,
+   "p50": 32.02330000203801,
+   "p99": 47.656138998281676
+  },
+  "frame_gap_all_ms": {
+   "mean": 33.334213611103934,
+   "min": 5.452799996419344,
+   "max": 80.7249999998021,
+   "p50": 32.01855000224896,
+   "p99": 65.09350599793834
+  },
+  "frames": 361,
+  "engines_unchanged": true,
+  "disk_read_bytes_during_test": 0
+ },
+ "quality": {
+  "A": {
+   "d1.zip (probable training set)": {
+    "images": 85,
+    "coverage": {
+     "foe_boxes": 78,
+     "covered_by_any_class": 73,
+     "coverage": 0.9358974358974359,
+     "other_boxes_per_image": 0.7529411764705882,
+     "classes_on_covered_boxes": {
+      "Foe": 77,
+      "Friendly": 1
+     },
+     "confidence_floor": 0.25
+    },
+    "foe": {
+     "AP50": 0.9089596597452058,
+     "recall@0.5": 0.8846153846153846,
+     "precision@0.5": 0.9324324324324325,
+     "FP_per_image": 0.058823529411764705
+    }
+   },
+   "data.zip (held-out)": {
+    "images": 23,
+    "coverage": {
+     "foe_boxes": 23,
+     "covered_by_any_class": 15,
+     "coverage": 0.6521739130434783,
+     "other_boxes_per_image": 0.13043478260869565,
+     "classes_on_covered_boxes": {
+      "Foe": 16
+     },
+     "confidence_floor": 0.25
+    },
+    "foe": {
+     "AP50": 0.6063512361466326,
+     "recall@0.5": 0.43478260869565216,
+     "precision@0.5": 0.9090909090909091,
+     "FP_per_image": 0.043478260869565216
+    }
+   }
+  },
+  "B": {
+   "d1.zip (probable training set)": {
+    "images": 85,
+    "coverage": {
+     "foe_boxes": 78,
+     "covered_by_any_class": 21,
+     "coverage": 0.2692307692307692,
+     "other_boxes_per_image": 1.5294117647058822,
+     "classes_on_covered_boxes": {
+      "scissors": 6,
+      "bottle": 5,
+      "kite": 3,
+      "toothbrush": 3,
+      "suitcase": 2
+     },
+     "confidence_floor": 0.25
+    }
+   },
+   "data.zip (held-out)": {
+    "images": 23,
+    "coverage": {
+     "foe_boxes": 23,
+     "covered_by_any_class": 4,
+     "coverage": 0.17391304347826086,
+     "other_boxes_per_image": 2.739130434782609,
+     "classes_on_covered_boxes": {
+      "dining table": 3,
+      "knife": 2,
+      "scissors": 1
+     },
+     "confidence_floor": 0.25
+    }
+   }
+  }
+ },
+ "vram_final": {
+  "device_used_mb": 1430.36328125,
+  "device_free_mb": 6720.19921875,
+  "device_total_mb": 8150.5625,
+  "torch_allocated_mb": 117.83984375,
+  "torch_reserved_mb": 208.0
+ }
+}

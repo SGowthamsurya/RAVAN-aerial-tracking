@@ -1,0 +1,288 @@
+[
+  {
+    "size": "320x192",
+    "graph": true,
+    "speed": {
+      "mean_ms": 1.4180059999368193,
+      "p95_ms": 1.7068499979359333,
+      "p99_ms": 1.9825790006871091,
+      "fps": 705.2156338157638
+    },
+    "d1.zip (probable TRAINING set - optimistic)": {
+      "AP50": 0.8673950836282989,
+      "recall@op": 0.8205128205128205,
+      "precision@op": 0.9696969696969697,
+      "centre_err_px": 10.905211399098622,
+      "FP_per_image": 0.023529411764705882,
+      "n_gt": 78
+    },
+    "data.zip (newer photos, Foe only - held-out for this model)": {
+      "AP50": 0.5355772743880161,
+      "recall@op": 0.391304347826087,
+      "precision@op": 0.75,
+      "centre_err_px": 33.83323035354889,
+      "FP_per_image": 0.13043478260869565,
+      "n_gt": 23
+    }
+  },
+  {
+    "size": "384x224",
+    "graph": true,
+    "speed": {
+      "mean_ms": 1.4203213332560456,
+      "p95_ms": 1.7257249977774336,
+      "p99_ms": 2.044667002992355,
+      "fps": 704.0660282891963
+    },
+    "d1.zip (probable TRAINING set - optimistic)": {
+      "AP50": 0.8830349062702003,
+      "recall@op": 0.8717948717948718,
+      "precision@op": 0.9714285714285714,
+      "centre_err_px": 9.363284850231867,
+      "FP_per_image": 0.023529411764705882,
+      "n_gt": 78
+    },
+    "data.zip (newer photos, Foe only - held-out for this model)": {
+      "AP50": 0.6590177133655394,
+      "recall@op": 0.5652173913043478,
+      "precision@op": 0.8666666666666667,
+      "centre_err_px": 23.398962614096554,
+      "FP_per_image": 0.08695652173913043,
+      "n_gt": 23
+    }
+  },
+  {
+    "size": "448x256",
+    "graph": true,
+    "speed": {
+      "mean_ms": 1.422966666686989,
+      "p95_ms": 1.7243399986909935,
+      "p99_ms": 1.8313330000455608,
+      "fps": 702.7571505439704
+    },
+    "d1.zip (probable TRAINING set - optimistic)": {
+      "AP50": 0.9095560891335539,
+      "recall@op": 0.8974358974358975,
+      "precision@op": 0.9859154929577465,
+      "centre_err_px": 8.337514004719111,
+      "FP_per_image": 0.011764705882352941,
+      "n_gt": 78
+    },
+    "data.zip (newer photos, Foe only - held-out for this model)": {
+      "AP50": 0.4306913528881492,
+      "recall@op": 0.34782608695652173,
+      "precision@op": 0.6666666666666666,
+      "centre_err_px": 27.798120383268742,
+      "FP_per_image": 0.17391304347826086,
+      "n_gt": 23
+    }
+  },
+  {
+    "size": "512x288",
+    "graph": true,
+    "speed": {
+      "mean_ms": 1.4408956666496426,
+      "p95_ms": 1.7183099975227378,
+      "p99_ms": 1.8808810004702508,
+      "fps": 694.0127749326853
+    },
+    "d1.zip (probable TRAINING set - optimistic)": {
+      "AP50": 0.9325331341986904,
+      "recall@op": 0.8846153846153846,
+      "precision@op": 0.9583333333333334,
+      "centre_err_px": 7.606892406638383,
+      "FP_per_image": 0.03529411764705882,
+      "n_gt": 78
+    },
+    "data.zip (newer photos, Foe only - held-out for this model)": {
+      "AP50": 0.4344315419929787,
+      "recall@op": 0.43478260869565216,
+      "precision@op": 0.6666666666666666,
+      "centre_err_px": 32.073635694280476,
+      "FP_per_image": 0.21739130434782608,
+      "n_gt": 23
+    }
+  },
+  {
+    "size": "576x320",
+    "graph": true,
+    "speed": {
+      "mean_ms": 1.6431316667149076,
+      "p95_ms": 1.9673999986480342,
+      "p99_ms": 2.115649998740991,
+      "fps": 608.5939552241041
+    },
+    "d1.zip (probable TRAINING set - optimistic)": {
+      "AP50": 0.9279786524908884,
+      "recall@op": 0.8846153846153846,
+      "precision@op": 0.9324324324324325,
+      "centre_err_px": 6.9383547923565265,
+      "FP_per_image": 0.058823529411764705,
+      "n_gt": 78
+    },
+    "data.zip (newer photos, Foe only - held-out for this model)": {
+      "AP50": 0.5009698158439577,
+      "recall@op": 0.34782608695652173,
+      "precision@op": 0.7272727272727273,
+      "centre_err_px": 40.564807594907535,
+      "FP_per_image": 0.13043478260869565,
+      "n_gt": 23
+    }
+  },
+  {
+    "size": "640x384",
+    "graph": true,
+    "speed": {
+      "mean_ms": 1.6587943332706345,
+      "p95_ms": 1.9694550001077005,
+      "p99_ms": 2.1037790009358983,
+      "fps": 602.8474898562657
+    },
+    "d1.zip (probable TRAINING set - optimistic)": {
+      "AP50": 0.9089596597452058,
+      "recall@op": 0.8846153846153846,
+      "precision@op": 0.92,
+      "centre_err_px": 7.8759453938010875,
+      "FP_per_image": 0.07058823529411765,
+      "n_gt": 78
+    },
+    "data.zip (newer photos, Foe only - held-out for this model)": {
+      "AP50": 0.6063512361466326,
+      "recall@op": 0.43478260869565216,
+      "precision@op": 0.9090909090909091,
+      "centre_err_px": 22.60655128046227,
+      "FP_per_image": 0.043478260869565216,
+      "n_gt": 23
+    }
+  },
+  {
+    "size": "640x640",
+    "graph": true,
+    "speed": {
+      "mean_ms": 1.8965433334111974,
+      "p95_ms": 2.2146500003145775,
+      "p99_ms": 2.363300999604689,
+      "fps": 527.2750600437696
+    },
+    "d1.zip (probable TRAINING set - optimistic)": {
+      "AP50": 0.9099861658685189,
+      "recall@op": 0.8974358974358975,
+      "precision@op": 0.9459459459459459,
+      "centre_err_px": 8.53046443949337,
+      "FP_per_image": 0.047058823529411764,
+      "n_gt": 78
+    },
+    "data.zip (newer photos, Foe only - held-out for this model)": {
+      "AP50": 0.5623756749076442,
+      "recall@op": 0.34782608695652173,
+      "precision@op": 0.8888888888888888,
+      "centre_err_px": 9.038933355294493,
+      "FP_per_image": 0.043478260869565216,
+      "n_gt": 23
+    }
+  },
+  {
+    "size": "768x448",
+    "graph": true,
+    "speed": {
+      "mean_ms": 1.950818000077561,
+      "p95_ms": 2.274105001561111,
+      "p99_ms": 2.60019899738836,
+      "fps": 512.6054813725534
+    },
+    "d1.zip (probable TRAINING set - optimistic)": {
+      "AP50": 0.9306313726777429,
+      "recall@op": 0.8717948717948718,
+      "precision@op": 0.918918918918919,
+      "centre_err_px": 12.06466983128084,
+      "FP_per_image": 0.07058823529411765,
+      "n_gt": 78
+    },
+    "data.zip (newer photos, Foe only - held-out for this model)": {
+      "AP50": 0.36594202898550726,
+      "recall@op": 0.2608695652173913,
+      "precision@op": 0.6666666666666666,
+      "centre_err_px": 10.734979878001923,
+      "FP_per_image": 0.13043478260869565,
+      "n_gt": 23
+    }
+  },
+  {
+    "size": "896x512",
+    "graph": true,
+    "speed": {
+      "mean_ms": 2.10118233342655,
+      "p95_ms": 2.3909549974632682,
+      "p99_ms": 2.6303589998133243,
+      "fps": 475.92252423388106
+    },
+    "d1.zip (probable TRAINING set - optimistic)": {
+      "AP50": 0.8989728351286393,
+      "recall@op": 0.8717948717948718,
+      "precision@op": 0.9066666666666666,
+      "centre_err_px": 12.609972664392915,
+      "FP_per_image": 0.08235294117647059,
+      "n_gt": 78
+    },
+    "data.zip (newer photos, Foe only - held-out for this model)": {
+      "AP50": 0.2951406649616368,
+      "recall@op": 0.17391304347826086,
+      "precision@op": 0.4444444444444444,
+      "centre_err_px": 5.46752365883966,
+      "FP_per_image": 0.21739130434782608,
+      "n_gt": 23
+    }
+  },
+  {
+    "size": "1024x576",
+    "graph": true,
+    "speed": {
+      "mean_ms": 2.174300000066675,
+      "p95_ms": 2.5974449998102505,
+      "p99_ms": 2.8337269967596512,
+      "fps": 459.91813455794284
+    },
+    "d1.zip (probable TRAINING set - optimistic)": {
+      "AP50": 0.8733509454947819,
+      "recall@op": 0.8461538461538461,
+      "precision@op": 0.8571428571428571,
+      "centre_err_px": 15.047898480566692,
+      "FP_per_image": 0.12941176470588237,
+      "n_gt": 78
+    },
+    "data.zip (newer photos, Foe only - held-out for this model)": {
+      "AP50": 0.24202898550724639,
+      "recall@op": 0.21739130434782608,
+      "precision@op": 0.7142857142857143,
+      "centre_err_px": 9.80473844170503,
+      "FP_per_image": 0.08695652173913043,
+      "n_gt": 23
+    }
+  },
+  {
+    "size": "1280x736",
+    "graph": true,
+    "speed": {
+      "mean_ms": 3.069321999961782,
+      "p95_ms": 3.7846299977900344,
+      "p99_ms": 3.838339998437732,
+      "fps": 325.804852020235
+    },
+    "d1.zip (probable TRAINING set - optimistic)": {
+      "AP50": 0.7112074794464642,
+      "recall@op": 0.7692307692307693,
+      "precision@op": 0.7142857142857143,
+      "centre_err_px": 18.175154704405283,
+      "FP_per_image": 0.2823529411764706,
+      "n_gt": 78
+    },
+    "data.zip (newer photos, Foe only - held-out for this model)": {
+      "AP50": 0.15503432494279176,
+      "recall@op": 0.08695652173913043,
+      "precision@op": 0.2857142857142857,
+      "centre_err_px": 7.8040356971762215,
+      "FP_per_image": 0.21739130434782608,
+      "n_gt": 23
+    }
+  }
+]
